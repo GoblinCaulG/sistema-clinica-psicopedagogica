@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaRelatorio - UC16 Acessar relatório de evolução (dadosDoRelatorio) -->
+<head th:replace="~{visao/fragmentos :: head('Relatório de evolução')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+        <article class="documento">
+            <h2>Relatório de Evolução</h2>
+            <p class="meta">
+                <b th:text="${dadosDoRelatorio.sessao.agendamento.crianca.nome}">Lucas</b> ·
+                sessão de <span th:text="${#temporals.format(dadosDoRelatorio.sessao.dataHora, 'dd/MM/yyyy HH:mm')}">14/10/2026 14:00</span>
+                (<span th:text="${dadosDoRelatorio.sessao.duracaoMin}">50</span> min) ·
+                psicopedagoga <span th:text="${dadosDoRelatorio.sessao.psicopedagoga.nome}">Ana Lima</span>
+                <span th:if="${dadosDoRelatorio.sessao.psicopedagoga.registroProfissional != null}" th:text="'(' + ${dadosDoRelatorio.sessao.psicopedagoga.registroProfissional} + ')'">(ABPp 1234)</span> ·
+                <span class="status" th:classappend="${dadosDoRelatorio.status.name()}" th:text="${dadosDoRelatorio.status.descricao}">Visualizado</span>
+            </p>
+            <th:block th:each="v : ${valores}">
+                <h3 th:text="${v.key}">Campo</h3>
+                <p class="texto" th:text="${v.value}">Valor</p>
+            </th:block>
+            <p class="meta" th:text="'Modelo: ' + ${dadosDoRelatorio.modelo.nome}">Modelo Padrão TEA</p>
+        </article>
+        <a class="btn secundario" th:href="${perfil == 'RESPONSAVEL'} ? @{/portal} : @{/relatorio}">Voltar</a>
+        <button class="btn secundario" type="button" onclick="window.print()">Imprimir</button>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

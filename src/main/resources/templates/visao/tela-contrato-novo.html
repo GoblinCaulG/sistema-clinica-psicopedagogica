@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaCadastro - UC05 Gerar contrato digital -->
+<head th:replace="~{visao/fragmentos :: head('Gerar contrato digital')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">UC05 · GERAR CONTRATO DIGITAL</p>
+            <h1>Contrato de <span th:text="${crianca.nome}">Lucas</span></h1>
+            <p>Responsável: <b th:text="${responsavel.nome}">Maria Souza</b>. Depois de gerado, o contrato aparece no
+                portal do responsável para aceite digital (UC06).</p>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <div class="grade">
+            <form class="painel formulario" th:action="@{/cadastro/contrato}" method="post">
+                <input type="hidden" name="idCrianca" th:value="${crianca.id}">
+                <div class="campo largo">
+                    <label for="valorMensal">Valor mensal (R$)</label>
+                    <input id="valorMensal" name="valorMensal" value="450,00" required>
+                </div>
+                <div class="form-acoes">
+                    <button class="btn grande" type="submit">Gerar contrato digital</button>
+                    <a class="btn secundario grande" th:href="@{/agendamento}">Voltar</a>
+                </div>
+            </form>
+            <section class="painel bege">
+                <h2>Contratos desta criança</h2>
+                <table class="tabela" th:unless="${#lists.isEmpty(contratos)}">
+                    <tr><th>Nº</th><th>Emissão</th><th>Situação</th></tr>
+                    <tr th:each="c : ${contratos}">
+                        <td><a th:href="@{/cadastro/contrato/{id}(id=${c.id})}" th:text="${c.id}">1</a></td>
+                        <td th:text="${#temporals.format(c.dataEmissao, 'dd/MM/yyyy')}">01/10/2026</td>
+                        <td><span class="status" th:classappend="${c.status}" th:text="${@rotulos.texto(c.status)}">Ativo</span></td>
+                    </tr>
+                </table>
+                <p class="vazio" th:if="${#lists.isEmpty(contratos)}">Nenhum contrato ainda.</p>
+            </section>
+        </div>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

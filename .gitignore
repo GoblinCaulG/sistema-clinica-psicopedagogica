@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+# configuração local com a senha do banco (use application.properties.example)
+src/main/resources/application.properties

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaSessao - fork: jogos digitais (UC13) e jogos físicos -->
+<head th:replace="~{visao/fragmentos :: head('Sessão em andamento')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">SESSÃO EM ANDAMENTO</p>
+            <h1><span th:text="${sessao.agendamento.crianca.nome}">Pedro</span>
+                <span th:if="${sessao.agendamento.crianca.dataNascimento != null}" th:text="'· ' + ${sessao.agendamento.crianca.idade} + ' anos'"></span></h1>
+            <p>Início: <b th:text="${#temporals.format(sessao.dataHora, 'dd/MM/yyyy HH:mm')}">18/10/2026 14:00</b>
+                · <span class="status" th:classappend="${sessao.status}" th:text="${@rotulos.texto(sessao.status)}">Em andamento</span>
+                <span th:if="${sessao.agendamento.crianca.diagnostico != null}"> · Diagnóstico: <span th:text="${sessao.agendamento.crianca.diagnostico}">TEA</span></span></p>
+            <ol class="etapas">
+                <li class="feita">Iniciar sessão</li><li class="atual">Jogos digitais e físicos</li><li>Encerrar sessão</li>
+                <li>Preencher relatório</li><li>Finalizar e disponibilizar</li>
+            </ol>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <div class="grade">
+            <section class="painel">
+                <h2><img th:src="@{/icons/Curiosidades.png}" alt="">Aplicar jogos digitais do sistema</h2>
+                <table class="tabela">
+                    <tr><th>Jogo</th><th>Habilidade</th><th>Faixa etária</th><th></th></tr>
+                    <tr th:each="j : ${jogos}">
+                        <td th:text="${j.nome}">Memória das Cores</td>
+                        <td th:text="${j.habilidadeTrabalhada}">Atenção</td>
+                        <td th:text="${j.faixaEtaria}">4 a 10 anos</td>
+                        <td><a class="btn pequeno" th:if="${sessao.status == 'EM_ANDAMENTO'}" th:href="@{/sessao/{id}/jogo/{j}(id=${sessao.id}, j=${j.id})}">Aplicar</a></td>
+                    </tr>
+                </table>
+            </section>
+
+            <section class="painel">
+                <h2><img th:src="@{/icons/FocoNoPotencial.png}" alt="">Jogos aplicados nesta sessão</h2>
+                <ul class="notificacoes" th:unless="${#lists.isEmpty(jogosAplicados)}">
+                    <li th:each="sj : ${jogosAplicados}">
+                        <div><b th:text="${sj.jogo.nome}">Memória das Cores</b>: <span th:text="${sj.resultado}">resultado</span>
+                            <span class="quando" th:text="${#temporals.format(sj.dataAplicacao, 'HH:mm')}">14:15</span></div>
+                    </li>
+                </ul>
+                <p class="vazio" th:if="${#lists.isEmpty(jogosAplicados)}">Nenhum jogo digital aplicado ainda.</p>
+            </section>
+        </div>
+
+        <form class="painel bege formulario" th:if="${sessao.status == 'EM_ANDAMENTO'}"
+              th:action="@{/sessao/{id}/encerrar(id=${sessao.id})}" method="post">
+            <div class="campo largo">
+                <label for="jogosFisicos">Aplicar jogos físicos didáticos - quais foram usados?</label>
+                <textarea id="jogosFisicos" name="jogosFisicos" placeholder="Ex.: quebra-cabeça de 12 peças, blocos de encaixe por cor, circuito motor..."></textarea>
+                <small>Esse texto e os resultados dos jogos digitais já entram no relatório de evolução.</small>
+            </div>
+            <div class="form-acoes">
+                <button class="btn grande" type="submit">Encerrar sessão e preencher relatório</button>
+                <a class="btn secundario grande" th:href="@{/sessao}">Voltar</a>
+            </div>
+        </form>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

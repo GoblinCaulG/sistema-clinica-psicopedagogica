@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <title>Página não encontrada | Clínica Psicopedagógica</title>
+</head>
+<body>
+    <main class="pagina">
+        <div class="login-caixa">
+            <div class="painel">
+                <p class="hero-subtitulo" th:text="'ERRO ' + ${status}">ERRO</p>
+                <h1>Ops! Algo não saiu como esperado.</h1>
+                <p class="dica">A página não foi encontrada ou ocorreu um erro. Volte para o início e tente novamente.</p>
+                <a class="btn" th:href="@{/}">Voltar ao início</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

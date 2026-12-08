@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» PortalResponsavel -->
+<head th:replace="~{visao/fragmentos :: head('Meu portal')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">PORTAL DO RESPONSÁVEL</p>
+            <h1>Olá, <span th:text="${responsavel.nome}">Maria</span>!</h1>
+            <p>Acompanhe aqui o atendimento, o contrato, os pagamentos e os relatórios de evolução.</p>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <div class="resumos">
+            <div class="resumo"><span>Crianças</span><strong th:text="${#lists.size(criancas)}">1</strong></div>
+            <div class="resumo"><span>Agendamentos</span><strong th:text="${#lists.size(agendamentos)}">1</strong></div>
+            <div class="resumo"><span>Relatórios</span><strong th:text="${#lists.size(relatorios)}">1</strong></div>
+            <div class="resumo"><span>Notificações</span><strong th:text="${#lists.size(notificacoes)}">1</strong></div>
+        </div>
+
+        <!-- UC06 Aceitar contrato digital -->
+        <section class="painel rosa" th:if="${#lists.size(contratos.?[status == 'PENDENTE']) > 0}">
+            <h2><img th:src="@{/icons/PorqueAcredito.png}" alt="">Contrato aguardando seu aceite</h2>
+            <p class="dica">Leia o contrato digital e aceite para que o financeiro gere a cobrança.</p>
+            <div class="acoes" th:each="c : ${contratos}" th:if="${c.status == 'PENDENTE'}">
+                <p>Contrato de <b th:text="${c.crianca.nome}">Lucas</b> ·
+                    R$ <span th:text="${#numbers.formatDecimal(c.valorMensal, 1, 'POINT', 2, 'COMMA')}">450,00</span> por mês</p>
+                <a class="btn" th:href="@{/cadastro/contrato/{id}(id=${c.id})}">Ler e aceitar o contrato</a>
+            </div>
+        </section>
+
+        <div class="grade">
+            <!-- Agendamentos -->
+            <section class="painel">
+                <h2><img th:src="@{/icons/AgendeUmContato.png}" alt="">Agendamentos</h2>
+                <p class="dica">A secretaria consulta a agenda; se o horário não estiver livre, ela propõe outro.</p>
+                <div class="tabela-rolagem">
+                    <table class="tabela" th:unless="${#lists.isEmpty(agendamentos)}">
+                        <tr><th>Criança</th><th>Data e horário</th><th>Situação</th></tr>
+                        <tr th:each="a : ${agendamentos}">
+                            <td th:text="${a.crianca.nome}">Lucas</td>
+                            <td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy HH:mm')}">14/10/2026 14:00</td>
+                            <td><span class="status" th:classappend="${a.status}" th:text="${@rotulos.texto(a.status)}">Confirmado</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="vazio" th:if="${#lists.isEmpty(agendamentos)}">Nenhum agendamento ainda.</p>
+                <a class="btn secundario pequeno" th:href="@{/agendamento/solicitar}">Solicitar novo atendimento</a>
+            </section>
+
+            <!-- UC16 Acessar relatório de evolução -->
+            <section class="painel">
+                <h2><img th:src="@{/icons/DicasERecursos.png}" alt="">Relatórios de evolução</h2>
+                <p class="dica">Ficam disponíveis assim que a psicopedagoga finaliza o relatório da sessão.</p>
+                <div class="tabela-rolagem">
+                    <table class="tabela" th:unless="${#lists.isEmpty(relatorios)}">
+                        <tr><th>Criança</th><th>Sessão</th><th>Situação</th><th></th></tr>
+                        <tr th:each="r : ${relatorios}">
+                            <td th:text="${r.sessao.agendamento.crianca.nome}">Lucas</td>
+                            <td th:text="${#temporals.format(r.sessao.dataHora, 'dd/MM/yyyy')}">14/10/2026</td>
+                            <td><span class="status" th:classappend="${r.status.name()}" th:text="${r.status.descricao}">Disponível</span></td>
+                            <td><a class="btn pequeno" th:href="@{/relatorio/{id}(id=${r.id})}">Abrir</a></td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="vazio" th:if="${#lists.isEmpty(relatorios)}">Nenhum relatório disponível ainda.</p>
+                <a class="btn secundario pequeno" th:href="@{/relatorio/historico}">Ver histórico de atendimentos</a>
+            </section>
+        </div>
+
+        <div class="grade">
+            <!-- UC08 Efetuar pagamento online -->
+            <section class="painel" id="pagamentos">
+                <h2><img th:src="@{/icons/BaseCientifica.png}" alt="">Cobranças</h2>
+                <div class="tabela-rolagem">
+                    <table class="tabela" th:unless="${#lists.isEmpty(pagamentos)}">
+                        <tr><th>Criança</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th></th></tr>
+                        <tr th:each="p : ${pagamentos}">
+                            <td th:text="${p.contrato.crianca.nome}">Lucas</td>
+                            <td th:text="${#temporals.format(p.dataVencimento, 'dd/MM/yyyy')}">10/10/2026</td>
+                            <td>R$ <span th:text="${#numbers.formatDecimal(p.valor, 1, 'POINT', 2, 'COMMA')}">450,00</span></td>
+                            <td><span class="status" th:classappend="${p.status}" th:text="${@rotulos.texto(p.status)}">Confirmado</span></td>
+                            <td><a class="btn pequeno" th:if="${p.status == 'PENDENTE'}" th:href="@{/pagamento/{id}/pagar(id=${p.id})}">Pagar online</a></td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="vazio" th:if="${#lists.isEmpty(pagamentos)}">Nenhuma cobrança gerada.</p>
+            </section>
+
+            <!-- Contratos e crianças -->
+            <section class="painel">
+                <h2><img th:src="@{/icons/ParaOsPais.png}" alt="">Contratos</h2>
+                <div class="tabela-rolagem">
+                    <table class="tabela" th:unless="${#lists.isEmpty(contratos)}">
+                        <tr><th>Criança</th><th>Emissão</th><th>Situação</th><th></th></tr>
+                        <tr th:each="c : ${contratos}">
+                            <td th:text="${c.crianca.nome}">Lucas</td>
+                            <td th:text="${#temporals.format(c.dataEmissao, 'dd/MM/yyyy')}">01/10/2026</td>
+                            <td><span class="status" th:classappend="${c.status}" th:text="${@rotulos.texto(c.status)}">Ativo</span></td>
+                            <td><a class="btn secundario pequeno" th:href="@{/cadastro/contrato/{id}(id=${c.id})}">Ver</a></td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="vazio" th:if="${#lists.isEmpty(contratos)}">O contrato aparece aqui depois que a secretaria cadastra a criança.</p>
+                <p class="dica" style="margin-top:12px" th:unless="${#lists.isEmpty(criancas)}">
+                    Crianças: <span th:each="cr, it : ${criancas}"><b th:text="${cr.nome}">Lucas</b><span th:if="${cr.dataNascimento != null}" th:text="' (' + ${cr.idade} + ' anos)'"></span><span th:unless="${it.last}">, </span></span>
+                </p>
+            </section>
+        </div>
+
+        <!-- UC21 Notificações -->
+        <section class="painel" id="notificacoes">
+            <h2><img th:src="@{/icons/Curiosidades.png}" alt="">Notificações</h2>
+            <ul class="notificacoes" th:unless="${#lists.isEmpty(notificacoes)}">
+                <li th:each="n : ${notificacoes}" th:classappend="${n.lida} ? '' : 'nao-lida'">
+                    <div>
+                        <span th:text="${n.mensagem}">Mensagem</span>
+                        <span class="quando" th:text="${@rotulos.texto(n.tipo)} + ' · ' + ${#temporals.format(n.dataEnvio, 'dd/MM/yyyy HH:mm')}">Relatório · 14/10/2026</span>
+                    </div>
+                    <form th:unless="${n.lida}" th:action="@{/portal/notificacoes/{id}/lida(id=${n.id})}" method="post">
+                        <button class="btn secundario pequeno" type="submit">Marcar como lida</button>
+                    </form>
+                </li>
+            </ul>
+            <p class="vazio" th:if="${#lists.isEmpty(notificacoes)}">Nenhuma notificação.</p>
+        </section>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

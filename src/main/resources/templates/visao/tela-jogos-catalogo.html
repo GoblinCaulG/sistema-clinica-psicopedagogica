@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaSessao - UC20 Gerenciar catálogo de jogos -->
+<head th:replace="~{visao/fragmentos :: head('Catálogo de jogos')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">UC20 · GERENCIAR CATÁLOGO DE JOGOS</p>
+            <h1>Catálogo de jogos digitais</h1>
+            <p>Memória das Cores, Sequência de Formas e Emoções têm versão digital pronta. Jogos novos podem ser
+                aplicados registrando o resultado manualmente.</p>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <div class="grade">
+            <section class="painel">
+                <table class="tabela">
+                    <tr><th>Jogo</th><th>Habilidade trabalhada</th><th>Faixa etária</th><th></th></tr>
+                    <tr th:each="j : ${jogos}">
+                        <td th:text="${j.nome}">Memória das Cores</td>
+                        <td th:text="${j.habilidadeTrabalhada}">Atenção</td>
+                        <td th:text="${j.faixaEtaria}">4 a 10 anos</td>
+                        <td class="acoes">
+                            <a class="btn secundario pequeno" th:href="@{/sessao/jogos(editar=${j.id})}">Alterar</a>
+                            <form th:action="@{/sessao/jogos/{id}/excluir(id=${j.id})}" method="post"
+                                  onsubmit="return confirm('Remover este jogo do catálogo?');">
+                                <button class="btn perigo pequeno" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+            <form class="painel bege formulario" th:action="@{/sessao/jogos}" method="post">
+                <h2 class="campo largo" th:text="${jogo.id == 0} ? 'Novo jogo' : 'Alterar jogo'">Novo jogo</h2>
+                <input type="hidden" name="id" th:value="${jogo.id}">
+                <div class="campo largo"><label>Nome *</label><input name="nome" th:value="${jogo.nome}" required></div>
+                <div class="campo largo"><label>Habilidade trabalhada</label><input name="habilidadeTrabalhada" th:value="${jogo.habilidadeTrabalhada}"></div>
+                <div class="campo largo"><label>Faixa etária</label><input name="faixaEtaria" th:value="${jogo.faixaEtaria}" placeholder="Ex.: 4 a 10 anos"></div>
+                <div class="form-acoes">
+                    <button class="btn" type="submit">Salvar</button>
+                    <a class="btn secundario" th:if="${jogo.id != 0}" th:href="@{/sessao/jogos}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- Fragmentos comuns a todas as telas do pacote visao -->
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Carlos Sales">
+    <link rel="icon" th:href="@{/img/logo.jpeg}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <title th:text="${titulo} + ' | Clínica Psicopedagógica'">Clínica Psicopedagógica</title>
+</head>
+
+<body>
+
+<header class="topo" th:fragment="topo">
+    <div class="topo-conteudo">
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/logo.jpeg}" alt="Logo da clínica" width="130"></a>
+        </div>
+        <nav class="menu">
+            <ul th:if="${perfil == null or perfil == ''}">
+                <li><a th:href="@{/}">Início</a></li>
+                <li><a th:href="@{/agendamento/solicitar}">Solicitar atendimento</a></li>
+                <li><a th:href="@{/login}">Entrar</a></li>
+            </ul>
+            <ul th:if="${perfil == 'RESPONSAVEL'}">
+                <li><a th:href="@{/portal}">Meu portal</a></li>
+                <li><a th:href="@{/agendamento/solicitar}">Solicitar atendimento</a></li>
+                <li><a th:href="@{/relatorio/historico}">Histórico</a></li>
+            </ul>
+            <ul th:if="${perfil == 'SECRETARIA'}">
+                <li><a th:href="@{/agendamento}">Agenda</a></li>
+                <li><a th:href="@{/cadastro}">Cadastros e contratos</a></li>
+            </ul>
+            <ul th:if="${perfil == 'PSICOPEDAGOGA'}">
+                <li><a th:href="@{/sessao}">Sessões</a></li>
+                <li><a th:href="@{/relatorio}">Relatórios</a></li>
+                <li><a th:href="@{/sessao/jogos}">Catálogo de jogos</a></li>
+            </ul>
+            <ul th:if="${perfil == 'FINANCEIRO'}">
+                <li><a th:href="@{/pagamento}">Cobranças e pagamentos</a></li>
+                <li><a th:href="@{/pagamento/relatorio}">Relatório financeiro</a></li>
+            </ul>
+        </nav>
+        <div class="btn-agendar" th:if="${perfil == null or perfil == ''}">
+            <a th:href="@{/agendamento/solicitar}">
+                <img th:src="@{/icons/AgendeUmContato.png}" alt="Agendar" width="18">
+                &nbsp;Agende um contato
+            </a>
+        </div>
+        <div th:unless="${perfil == null or perfil == ''}">
+            <span class="usuario-logado">
+                <span th:text="${usuarioNome}">Usuário</span>
+                · <span th:text="${@rotulos.texto(perfil)}">Perfil</span>
+            </span>
+            <a class="btn-sair" th:href="@{/sair}">Sair</a>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="mensagens">
+    <div class="mensagem sucesso" th:if="${sucesso}" th:text="${sucesso}">Mensagem de sucesso</div>
+    <div class="mensagem erro" th:if="${erro}" th:text="${erro}">Mensagem de erro</div>
+</div>
+
+<footer class="rodape" th:fragment="rodape">
+    <div class="rodape-conteudo">
+        <div class="rodape-valores">
+            <div class="valor">
+                <img th:src="@{/icons/AtendimentoHumanizadoEticaparaConduzir.png}" alt="Ética" width="28">
+                <p><b>ÉTICA</b><br>para conduzir</p>
+            </div>
+            <div class="valor">
+                <img th:src="@{/icons/CienciaParaCompreender.png}" alt="Ciência" width="28">
+                <p><b>CIÊNCIA</b><br>para compreender</p>
+            </div>
+            <div class="valor">
+                <img th:src="@{/icons/AmorParaTransformar.png}" alt="Amor" width="28">
+                <p><b>AMOR</b><br>para transformar</p>
+            </div>
+        </div>
+        <div class="rodape-frase">
+            <p>"Aprender é viver novas possibilidades."</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{visao/fragmentos :: head('Entrar')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="login-caixa">
+            <div class="painel">
+                <p class="hero-subtitulo">UC00 · AUTENTICAR USUÁRIO</p>
+                <h1>Entrar no sistema</h1>
+                <p class="dica">Responsáveis, secretaria, psicopedagogia e financeiro usam o mesmo acesso.</p>
+                <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+                <form class="formulario" th:action="@{/login}" method="post">
+                    <div class="campo largo">
+                        <label for="login">Login</label>
+                        <input id="login" name="login" required autofocus autocomplete="username">
+                    </div>
+                    <div class="campo largo">
+                        <label for="senha">Senha</label>
+                        <input id="senha" name="senha" type="password" required autocomplete="current-password">
+                    </div>
+                    <div class="form-acoes">
+                        <button class="btn grande" type="submit">Entrar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="painel bege">
+                <p class="dica">Ainda não é atendido pela clínica?</p>
+                <a class="btn secundario" th:href="@{/agendamento/solicitar}">Solicitar atendimento</a>
+                <p class="dica" style="margin-top:14px">Contas de exemplo (senha <b>123456</b>):
+                    <b>maria</b> (responsável), <b>secretaria</b>, <b>ana</b> (psicopedagoga) e <b>financeiro</b>.</p>
+            </div>
+        </div>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» PortalResponsavel - UC17 Consultar histórico de atendimentos -->
+<head th:replace="~{visao/fragmentos :: head('Histórico de atendimentos')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">UC17 · CONSULTAR HISTÓRICO DE ATENDIMENTOS</p>
+            <h1>Histórico de atendimentos</h1>
+            <p>Todas as sessões realizadas, com os jogos aplicados e o relatório de evolução de cada uma.</p>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <section class="painel" th:each="s : ${sessoes}">
+            <h2>
+                <span th:text="${s.agendamento.crianca.nome}">Lucas</span> ·
+                <span th:text="${#temporals.format(s.dataHora, 'dd/MM/yyyy HH:mm')}">14/10/2026 14:00</span>
+            </h2>
+            <p class="dica">
+                Duração: <span th:text="${s.duracaoMin}">50</span> min · Psicopedagoga: <span th:text="${s.psicopedagoga.nome}">Ana Lima</span>
+            </p>
+            <p class="dica" th:unless="${#lists.isEmpty(jogos.get(s.id))}">
+                Jogos digitais:
+                <span th:each="j, it : ${jogos.get(s.id)}"><b th:text="${j.jogo.nome}">Memória das Cores</b> (<span th:text="${j.resultado}">resultado</span>)<span th:unless="${it.last}">; </span></span>
+            </p>
+            <th:block th:with="r=${relatorios.get(s.id)}">
+                <p th:if="${r != null}">
+                    Relatório: <span class="status" th:classappend="${r.status.name()}" th:text="${r.status.descricao}">Disponível</span>
+                    <a class="btn pequeno" style="margin-left:8px"
+                       th:if="${r.status.name() == 'DISPONIVEL' or r.status.name() == 'VISUALIZADO'}"
+                       th:href="@{/relatorio/{id}(id=${r.id})}">Abrir relatório</a>
+                    <span class="dica" th:unless="${r.status.name() == 'DISPONIVEL' or r.status.name() == 'VISUALIZADO'}"> · em elaboração pela psicopedagoga</span>
+                </p>
+            </th:block>
+        </section>
+        <p class="vazio" th:if="${#lists.isEmpty(sessoes)}">Nenhuma sessão realizada ainda.</p>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

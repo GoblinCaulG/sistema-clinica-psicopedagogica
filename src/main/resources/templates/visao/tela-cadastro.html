@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaCadastro (Secretaria) - UC02 e UC05 -->
+<head th:replace="~{visao/fragmentos :: head('Cadastros e contratos')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">SECRETARIA · UC02 MANTER CADASTRO · UC05 GERAR CONTRATO DIGITAL</p>
+            <h1>Cadastros e contratos</h1>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <section class="painel">
+            <h2><img th:src="@{/icons/SobreMim.png}" alt="">Crianças e responsáveis</h2>
+            <p class="dica">O diagnóstico é um dado sensível (LGPD): aparece só para a secretaria, a psicopedagoga e o próprio responsável.</p>
+            <div class="tabela-rolagem">
+                <table class="tabela" th:unless="${#lists.isEmpty(criancas)}">
+                    <tr><th>Criança</th><th>Idade</th><th>Diagnóstico</th><th>Responsável</th><th>Contato</th><th>Ações</th></tr>
+                    <tr th:each="c : ${criancas}">
+                        <td th:text="${c.nome}">Lucas</td>
+                        <td th:text="${c.dataNascimento != null} ? ${c.idade} + ' anos' : '-'">7 anos</td>
+                        <td th:text="${c.diagnostico}">TEA</td>
+                        <td th:text="${c.responsavel.nome}">Maria Souza</td>
+                        <td><small th:text="${c.responsavel.telefone}">(34) 98888-1234</small></td>
+                        <td class="acoes">
+                            <a class="btn secundario pequeno" th:href="@{/cadastro/crianca/{id}(id=${c.id})}">Alterar</a>
+                            <a class="btn pequeno" th:href="@{/cadastro/contrato/novo(idCrianca=${c.id})}">Gerar contrato</a>
+                            <form th:action="@{/cadastro/crianca/{id}/excluir(id=${c.id})}" method="post"
+                                  onsubmit="return confirm('Excluir o cadastro desta criança?');">
+                                <button class="btn perigo pequeno" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <p class="vazio" th:if="${#lists.isEmpty(criancas)}">Nenhuma criança cadastrada.</p>
+            <a class="btn secundario pequeno" th:href="@{/cadastro/crianca/nova}">Cadastrar criança</a>
+        </section>
+
+        <section class="painel">
+            <h2><img th:src="@{/icons/PorqueAcredito.png}" alt="">Contratos digitais</h2>
+            <div class="tabela-rolagem">
+                <table class="tabela" th:unless="${#lists.isEmpty(contratos)}">
+                    <tr><th>Nº</th><th>Criança</th><th>Responsável</th><th>Emissão</th><th>Valor mensal</th><th>Aceito</th><th>Situação</th><th></th></tr>
+                    <tr th:each="c : ${contratos}">
+                        <td th:text="${c.id}">1</td>
+                        <td th:text="${c.crianca.nome}">Lucas</td>
+                        <td th:text="${c.responsavel.nome}">Maria Souza</td>
+                        <td th:text="${#temporals.format(c.dataEmissao, 'dd/MM/yyyy')}">01/10/2026</td>
+                        <td>R$ <span th:text="${#numbers.formatDecimal(c.valorMensal, 1, 'POINT', 2, 'COMMA')}">450,00</span></td>
+                        <td th:text="${c.aceito} ? 'Sim' : 'Não'">Sim</td>
+                        <td><span class="status" th:classappend="${c.status}" th:text="${@rotulos.texto(c.status)}">Ativo</span></td>
+                        <td><a class="btn secundario pequeno" th:href="@{/cadastro/contrato/{id}(id=${c.id})}">Ver</a></td>
+                    </tr>
+                </table>
+            </div>
+            <p class="vazio" th:if="${#lists.isEmpty(contratos)}">Nenhum contrato emitido.</p>
+        </section>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

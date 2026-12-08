@@ -1,0 +1,11 @@
+# Copie este arquivo para application.properties (na mesma pasta) e coloque a senha do seu PostgreSQL.
+# O application.properties fica fora do Git para a senha não ir para o GitHub.
+
+server.port=8085
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/clinica_db
+spring.datasource.username=postgres
+spring.datasource.password=COLOQUE_SUA_SENHA_AQUI
+
+# Cria as tabelas (schema.sql) e os dados de exemplo (data.sql) ao iniciar
+spring.sql.init.mode=always

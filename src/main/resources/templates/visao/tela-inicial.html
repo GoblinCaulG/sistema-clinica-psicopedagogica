@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{visao/fragmentos :: head('Início')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+
+    <!-- Seção Principal (Hero) - mesmo layout do site NeuroPsico -->
+    <section class="hero">
+        <div class="hero-texto">
+            <p class="hero-subtitulo">DESENVOLVIMENTO &nbsp;·&nbsp; APRENDIZAGEM &nbsp;·&nbsp; INCLUSÃO</p>
+            <h1>Cada criança tem<br>um jeito único de<br><i class="hero-destaque">aprender</i> ♥</h1>
+            <p class="hero-descricao">Aqui, ciência e afeto caminham juntos para<br>transformar desafios em
+                possibilidades.</p>
+            <a th:href="@{/agendamento/solicitar}" class="btn-conheca">Solicitar atendimento &nbsp;→</a>
+        </div>
+        <div class="hero-imagem">
+            <img th:src="@{/img/brincarTbmAprender.jpg}" alt="Brincar também é aprender">
+        </div>
+    </section>
+
+    <!-- Cards: o que o sistema oferece a cada setor -->
+    <section class="cards-secao">
+        <div class="cards">
+            <div class="card">
+                <img th:src="@{/icons/AgendeUmContato.png}" alt="Solicitar atendimento" width="40">
+                <h2>Solicitar atendimento</h2>
+                <p>Escolha o melhor dia e horário pelo sistema.</p>
+                <a th:href="@{/agendamento/solicitar}"><img th:src="@{/icons/setaDireita.png}" alt="Ver mais" width="28"></a>
+            </div>
+            <div class="card">
+                <img th:src="@{/icons/ParaOsPais.png}" alt="Para os pais" width="40">
+                <h2>Portal dos pais</h2>
+                <p>Contrato, pagamento e relatórios de evolução em um só lugar.</p>
+                <a th:href="@{/login}"><img th:src="@{/icons/setaDireita.png}" alt="Ver mais" width="28"></a>
+            </div>
+            <div class="card">
+                <img th:src="@{/icons/ServicosPrestados.png}" alt="Sessões" width="40">
+                <h2>Sessões e jogos</h2>
+                <p>Atividades e jogos didáticos digitais e físicos.</p>
+                <a th:href="@{/login}"><img th:src="@{/icons/setaDireita.png}" alt="Ver mais" width="28"></a>
+            </div>
+            <div class="card">
+                <img th:src="@{/icons/DicasERecursos.png}" alt="Relatórios" width="40">
+                <h2>Relatórios de evolução</h2>
+                <p>Disponíveis para a família assim que a sessão é concluída.</p>
+                <a th:href="@{/login}"><img th:src="@{/icons/setaDireita.png}" alt="Ver mais" width="28"></a>
+            </div>
+            <div class="card">
+                <img th:src="@{/icons/SobreMim.png}" alt="Equipe" width="40">
+                <h2>Área da equipe</h2>
+                <p>Secretaria, psicopedagogia e financeiro.</p>
+                <a th:href="@{/login}"><img th:src="@{/icons/setaDireita.png}" alt="Ver mais" width="28"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção do Meio -->
+    <section class="meio">
+        <div class="meio-foto">
+            <img th:src="@{/img/AInfanciaDeHjConstroiOamanha.jpg}" alt="A infância de hoje constrói o amanhã">
+        </div>
+        <div class="meio-centro">
+            <div class="meio-citacao">
+                <p class="aspas">❝</p>
+                <p class="citacao-texto">Traduzo comportamentos,<br>escuto silêncios e acolho<br>o aprender com afeto e
+                    ciência.</p>
+                <p class="citacao-autor"><i>Brenda Ferreira</i></p>
+            </div>
+            <div class="pilares">
+                <div class="pilar">
+                    <img th:src="@{/icons/BaseCientifica.png}" alt="Base científica" width="30">
+                    <p>Base científica</p>
+                </div>
+                <div class="pilar">
+                    <img th:src="@{/icons/AtendimentoHumanizadoEticaparaConduzir.png}" alt="Atendimento humanizado" width="30">
+                    <p>Atendimento<br>humanizado</p>
+                </div>
+                <div class="pilar">
+                    <img th:src="@{/icons/FocoNoPotencial.png}" alt="Foco no potencial" width="30">
+                    <p>Foco no<br>potencial</p>
+                </div>
+            </div>
+        </div>
+        <div class="meio-porque">
+            <img th:src="@{/icons/PorqueAcredito.png}" alt="Porque acredito" width="35">
+            <h2><b>Porque<br>acredito...</b></h2>
+            <p>em um desenvolvimento real, respeitoso e possível para toda criança. Com as estratégias certas, apoio e
+                continuidade, pequenos passos geram grandes transformações.</p>
+            <p class="coracao">♥</p>
+        </div>
+    </section>
+
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

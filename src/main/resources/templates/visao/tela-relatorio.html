@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- «boundary» TelaRelatorio - UC14 Elaborar relatório (modeloDeRelatorio), UC15 rascunho, UC19 finalizar -->
+<head th:replace="~{visao/fragmentos :: head('Relatório de evolução')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div class="pagina-titulo">
+            <p class="hero-subtitulo">UC14 · ELABORAR RELATÓRIO DE EVOLUÇÃO</p>
+            <h1>Relatório de <span th:text="${relatorio.sessao.agendamento.crianca.nome}">Pedro</span></h1>
+            <p>Sessão de <b th:text="${#temporals.format(relatorio.sessao.dataHora, 'dd/MM/yyyy HH:mm')}">18/10/2026</b>
+                (<span th:text="${relatorio.sessao.duracaoMin}">50</span> min) · modelo
+                <b th:text="${modeloDeRelatorio.nome}">Modelo Padrão TEA</b> ·
+                <span class="status" th:classappend="${relatorio.status.name()}" th:text="${relatorio.status.descricao}">Em Elaboração</span></p>
+            <ol class="etapas">
+                <li class="feita">Iniciar sessão</li><li class="feita">Jogos digitais e físicos</li><li class="feita">Encerrar sessão</li>
+                <li class="atual">Preencher relatório</li><li>Finalizar e disponibilizar</li>
+            </ol>
+        </div>
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+
+        <form class="painel formulario" method="post" th:if="${relatorio.status.name() == 'EM_ELABORACAO'}"
+              th:action="@{/relatorio/{id}/finalizar(id=${relatorio.id})}">
+            <p class="dica campo largo">Preencha todos os campos do modelo padrão. <b>Relatório completo?</b>
+                Sim: finalize e ele é disponibilizado automaticamente ao responsável (menos de 1 minuto).
+                Não: salve como rascunho e revise depois.</p>
+            <div class="campo largo" th:each="campo, it : ${modeloDeRelatorio.listaCampos}">
+                <label th:for="|campo${it.index}|" th:text="${campo}">Campo</label>
+                <textarea th:id="|campo${it.index}|" th:name="|campo${it.index}|" th:text="${valores.get(campo)}"></textarea>
+            </div>
+            <div class="form-acoes">
+                <button class="btn grande" type="submit">Finalizar e disponibilizar</button>
+                <button class="btn secundario grande" type="submit" th:formaction="@{/relatorio/{id}/rascunho(id=${relatorio.id})}">Salvar rascunho</button>
+            </div>
+        </form>
+
+        <section class="painel rosa" th:if="${relatorio.status.name() == 'FINALIZADO'}">
+            <h2>Relatório finalizado</h2>
+            <p class="dica">Armazenado no histórico. A publicação ao responsável é automática
+                (<span id="contagem" th:text="${segundosParaPublicar > 0 ? 'em ' + segundosParaPublicar + ' s' : 'em instantes'}">em 30 s</span>).
+                Se precisar corrigir algo antes disso, reabra o relatório.</p>
+            <form th:action="@{/relatorio/{id}/reabrir(id=${relatorio.id})}" method="post">
+                <button class="btn secundario" type="submit">Reabrir para correção</button>
+            </form>
+            <div class="documento">
+                <div th:each="v : ${valores}">
+                    <h3 th:text="${v.key}">Campo</h3>
+                    <p class="texto" th:text="${v.value}">valor</p>
+                </div>
+            </div>
+            <script th:inline="javascript">
+                (function () {
+                    let s = /*[[${segundosParaPublicar}]]*/ 30;
+                    const el = document.getElementById('contagem');
+                    const t = setInterval(function () {
+                        s--;
+                        if (s > 0) { el.textContent = 'em ' + s + ' s'; return; }
+                        clearInterval(t);
+                        el.textContent = 'em instantes';
+                        setTimeout(function () { location.reload(); }, 6000);
+                    }, 1000);
+                })();
+            </script>
+        </section>
+
+        <section class="painel bege" th:if="${relatorio.status.name() == 'DISPONIVEL' or relatorio.status.name() == 'VISUALIZADO'}">
+            <h2>Relatório já disponibilizado ao responsável</h2>
+            <a class="btn" th:href="@{/relatorio/{id}(id=${relatorio.id})}">Ver relatório</a>
+        </section>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>

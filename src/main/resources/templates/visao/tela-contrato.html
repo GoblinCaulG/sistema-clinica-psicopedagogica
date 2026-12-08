@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!-- Contrato digital - UC05 / UC06 Aceitar contrato digital -->
+<head th:replace="~{visao/fragmentos :: head('Contrato digital')}"></head>
+<body>
+    <header th:replace="~{visao/fragmentos :: topo}"></header>
+    <main class="pagina">
+        <div th:replace="~{visao/fragmentos :: mensagens}"></div>
+        <article class="documento">
+            <h2>Contrato de Prestação de Serviço Psicopedagógico</h2>
+            <p class="meta">
+                Contrato nº <span th:text="${contrato.id}">1</span> ·
+                emitido em <span th:text="${#temporals.format(contrato.dataEmissao, 'dd/MM/yyyy')}">01/10/2026</span> ·
+                <span class="status" th:classappend="${contrato.status}" th:text="${@rotulos.texto(contrato.status)}">Ativo</span>
+            </p>
+            <h3>Partes</h3>
+            <p>CONTRATANTE: <b th:text="${contrato.responsavel.nome}">Maria Souza</b>,
+                CPF <span th:text="${contrato.responsavel.cpfMascarado}">***.***.***-44</span>,
+                residente em <span th:text="${contrato.responsavel.endereco ?: 'endereço não informado'}">Rua das Flores, 100</span>,
+                responsável pela criança <b th:text="${contrato.crianca.nome}">Lucas</b>.</p>
+            <p>CONTRATADA: Clínica de Atendimento Psicopedagógico.</p>
+            <h3>Objeto</h3>
+            <p>Atendimento psicopedagógico com sessões de aproximadamente 50 minutos, aplicação de atividades e jogos
+                didáticos (digitais e físicos) e entrega de relatório de evolução após cada sessão, pelo sistema.</p>
+            <h3>Valor e pagamento</h3>
+            <p>Valor mensal de <b>R$ <span th:text="${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}">450,00</span></b>,
+                pago online pelo sistema (PIX, cartão ou boleto) até a data de vencimento de cada cobrança.
+                A sessão é confirmada após a confirmação do pagamento pelo financeiro.</p>
+            <h3>Proteção de dados (LGPD)</h3>
+            <p>Os dados pessoais e de saúde da criança são tratados somente para a execução deste contrato e para a
+                tutela da saúde, com acesso restrito à equipe da clínica e ao responsável.</p>
+
+            <th:block th:if="${perfil == 'RESPONSAVEL' and contrato.status == 'PENDENTE'}">
+                <h3>Aceite digital</h3>
+                <form class="formulario" th:action="@{/cadastro/contrato/{id}/aceitar(id=${contrato.id})}" method="post">
+                    <label class="check"><input type="checkbox" name="concordo" required>
+                        Li e concordo com os termos deste contrato.</label>
+                    <div class="form-acoes"><button class="btn grande" type="submit">Aceitar contrato digital</button></div>
+                </form>
+            </th:block>
+            <p th:if="${contrato.aceito}"><b>Contrato aceito digitalmente pelo responsável.</b></p>
+        </article>
+
+        <section class="painel" th:unless="${#lists.isEmpty(pagamentos)}">
+            <h2>Cobranças deste contrato</h2>
+            <table class="tabela">
+                <tr><th>Vencimento</th><th>Valor</th><th>Forma</th><th>Situação</th></tr>
+                <tr th:each="p : ${pagamentos}">
+                    <td th:text="${#temporals.format(p.dataVencimento, 'dd/MM/yyyy')}">10/10/2026</td>
+                    <td>R$ <span th:text="${#numbers.formatDecimal(p.valor, 1, 'POINT', 2, 'COMMA')}">450,00</span></td>
+                    <td th:text="${@rotulos.texto(p.formaPagamento)}">PIX</td>
+                    <td><span class="status" th:classappend="${p.status}" th:text="${@rotulos.texto(p.status)}">Confirmado</span></td>
+                </tr>
+            </table>
+        </section>
+        <a class="btn secundario" th:href="${perfil == 'RESPONSAVEL'} ? @{/portal} : @{/cadastro}">Voltar</a>
+    </main>
+    <footer th:replace="~{visao/fragmentos :: rodape}"></footer>
+</body>
+</html>
